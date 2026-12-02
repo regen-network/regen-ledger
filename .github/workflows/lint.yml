@@ -89,3 +89,6 @@ jobs:
           (matrix.module == 'x/data' && steps.git-diff-data.outputs.diff) ||
           (matrix.module == 'x/ecocredit' && steps.git-diff-ecocredit.outputs.diff)
 
+      - name: Lint the recovery lock test build
+        run: golangci-lint run --concurrency 2 --timeout=15m --build-tags=ledger,test_ledger_mock,sims,recoverylock_test ./app/...
+        if: matrix.module == 'app' && steps.git-diff-app.outputs.diff

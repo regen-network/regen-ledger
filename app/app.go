@@ -143,6 +143,7 @@ import (
 	ibcexported "github.com/cosmos/ibc-go/v10/modules/core/exported"
 	ibckeeper "github.com/cosmos/ibc-go/v10/modules/core/keeper"
 
+	"github.com/regen-network/regen-ledger/v7/app/recoverylock"
 	regenupgrades "github.com/regen-network/regen-ledger/v7/app/upgrades"
 	"github.com/regen-network/regen-ledger/v7/app/upgrades/v5_1"
 	"github.com/regen-network/regen-ledger/v7/app/upgrades/v7_0"
@@ -302,6 +303,8 @@ type RegenApp struct {
 	// simulation manager
 	sm *module.SimulationManager
 
+	recoveryLock *recoverylock.Lock
+
 	// module configurator
 	configurator module.Configurator
 }
@@ -411,11 +414,20 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 		logger,
 	)
 
+	cfg, err := recoverylock.Config(bApp.ChainID(), authcodec.NewBech32Codec(recoverylock.AccountPrefix), app.BlockAddresses(), logger)
+	if err != nil {
+		panic(err)
+	}
+	withdraw := &recoverylock.LazyDistribution{}
+	app.recoveryLock = recoverylock.New(cfg, appCodec, app.AccountKeeper.AddressCodec(), withdraw, bApp.LastBlockHeight)
+	app.BankKeeper.AppendSendRestriction(app.recoveryLock.SendRestriction())
+	internalRouter := recoverylock.Router{Inner: app.MsgServiceRouter(), L: app.recoveryLock}
+
 	app.StakingKeeper = stakingkeeper.NewKeeper(
 		appCodec,
 		runtime.NewKVStoreService(keys[stakingtypes.StoreKey]),
 		app.AccountKeeper,
-		app.BankKeeper,
+		recoverylock.StakingBank{BankKeeper: app.BankKeeper, L: app.recoveryLock},
 		govModuleAddr,
 		authcodec.NewBech32Codec(Bech32PrefixValAddr),
 		authcodec.NewBech32Codec(Bech32PrefixConsAddr),
@@ -444,6 +456,7 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 		govModuleAddr,
 		distrkeeper.WithExternalCommunityPool(app.ProtocolPoolKeeper),
 	)
+	withdraw.Keeper = &app.DistrKeeper
 	app.SlashingKeeper = slashingkeeper.NewKeeper(
 		appCodec, app.legacyAmino,
 		runtime.NewKVStoreService(keys[slashingtypes.StoreKey]),
@@ -467,7 +480,7 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 	app.AuthzKeeper = authzkeeper.NewKeeper(
 		runtime.NewKVStoreService(keys[authzkeeper.StoreKey]),
 		appCodec,
-		app.MsgServiceRouter(),
+		internalRouter,
 		app.AccountKeeper,
 	)
 	groupConfig := group.DefaultConfig()
@@ -475,7 +488,7 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 	app.GroupKeeper = groupkeeper.NewKeeper(
 		keys[group.StoreKey],
 		appCodec,
-		app.MsgServiceRouter(),
+		internalRouter,
 		app.AccountKeeper,
 		groupConfig,
 	)
@@ -499,6 +512,7 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 	// NOTE: stakingKeeper above is passed by reference, so that it will contain these hooks
 	app.StakingKeeper.SetHooks(
 		stakingtypes.NewMultiStakingHooks(
+			recoverylock.StakingHooks{L: app.recoveryLock, D: app.DistrKeeper},
 			app.DistrKeeper.Hooks(), app.SlashingKeeper.Hooks(),
 		),
 	)
@@ -542,7 +556,7 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 		app.GetSubspace(ibctransfertypes.ModuleName),
 		app.IBCKeeper.ChannelKeeper,
 		app.IBCKeeper.ChannelKeeper,
-		bApp.MsgServiceRouter(),
+		internalRouter,
 		app.AccountKeeper,
 		app.BankKeeper,
 		govModuleAddr,
@@ -554,7 +568,7 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 		app.GetSubspace(icacontrollertypes.SubModuleName),
 		app.IBCKeeper.ChannelKeeper,
 		app.IBCKeeper.ChannelKeeper,
-		app.MsgServiceRouter(),
+		internalRouter,
 		govModuleAddr,
 	)
 
@@ -565,7 +579,7 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 		app.IBCKeeper.ChannelKeeper,
 		app.IBCKeeper.ChannelKeeper,
 		app.AccountKeeper,
-		app.MsgServiceRouter(),
+		internalRouter,
 		app.GRPCQueryRouter(),
 		govModuleAddr,
 	)
@@ -577,6 +591,9 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 		panic(fmt.Sprintf("error while reading wasm config: %s", err))
 	}
 
+	wasmOpts = append(wasmOpts, wasmkeeper.WithMessageHandlerDecorator(func(next wasmkeeper.Messenger) wasmkeeper.Messenger {
+		return recoverylock.WasmMessenger{Next: next, Lock: app.recoveryLock}
+	}))
 	app.WasmKeeper = wasmkeeper.NewKeeper(
 		appCodec,
 		runtime.NewKVStoreService(keys[wasmtypes.StoreKey]),
@@ -587,7 +604,7 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 		app.IBCKeeper.ChannelKeeper,
 		app.IBCKeeper.ChannelKeeper,
 		app.IBCTransferKeeper,
-		app.MsgServiceRouter(),
+		internalRouter,
 		app.GRPCQueryRouter(),
 		wasmDir,
 		wasmConfig,
@@ -596,6 +613,8 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 		authtypes.NewModuleAddress(govtypes.ModuleName).String(),
 		wasmOpts...,
 	)
+
+	app.recoveryLock.SetContractQuerier(&app.WasmKeeper)
 
 	wasmLightClientQuerier := ibcwasmkeeper.QueryPlugins{
 		// Custom: MyCustomQueryPlugin(),
@@ -677,7 +696,7 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 		app.AccountKeeper, app.BankKeeper,
 		app.StakingKeeper,
 		app.DistrKeeper,
-		app.MsgServiceRouter(),
+		internalRouter,
 		govConfig,
 		govModuleAddr)
 	app.GovKeeper.SetLegacyRouter(govRouter)
@@ -695,6 +714,8 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 		app.GovKeeper,
 		app.AccountKeeper.AddressCodec(),
 	)
+
+	app.recoveryLock.SetSellOrderReader(ecocreditMod.Keeper.GetMarketKeeper())
 
 	//nolint:staticcheck
 	skipGenesisInvariants := cast.ToBool(appOpts.Get(crisis.FlagSkipGenesisInvariants))
@@ -855,7 +876,7 @@ func NewRegenApp(logger logger.Logger, db dbm.DB, traceStore io.Writer, loadLate
 
 	//nolint: staticcheck
 	app.ModuleManager.RegisterInvariants(app.CrisisKeeper)
-	app.configurator = module.NewConfigurator(app.appCodec, app.MsgServiceRouter(), app.GRPCQueryRouter())
+	app.configurator = module.NewConfigurator(app.appCodec, recoverylock.MsgServices{Inner: app.MsgServiceRouter(), L: app.recoveryLock}, app.GRPCQueryRouter())
 	err = app.ModuleManager.RegisterServices(app.configurator)
 	if err != nil {
 		panic(err)
@@ -940,9 +961,10 @@ func (app *RegenApp) setAnteHandler(txConfig client.TxConfig, wasmConfig wasmtyp
 				AccountKeeper:   app.AccountKeeper,
 				BankKeeper:      app.BankKeeper,
 				SignModeHandler: txConfig.SignModeHandler(),
-				FeegrantKeeper:  app.FeeGrantKeeper,
+				FeegrantKeeper:  recoverylock.FeeGrants{FeegrantKeeper: app.FeeGrantKeeper, L: app.recoveryLock},
 				SigGasConsumer:  ante.DefaultSigVerificationGasConsumer,
 			},
+			RecoveryLock:      app.recoveryLock,
 			IBCKeeper:         app.IBCKeeper,
 			WasmConfig:        &wasmConfig,
 			TXCounterStoreKey: txCounterStoreKey,

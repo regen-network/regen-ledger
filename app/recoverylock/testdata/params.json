@@ -1,0 +1,16 @@
+{
+  "recovery_address": "regen1qaj0mtuv3e35ty29raxu38yd0cdda9nqmuy9mk",
+  "fee_payers": [
+    "regen1tlrpye5g694tf4ltdzdlx8d0qzynepf7406d9k",
+    "regen19qqsqcl66tp5255vgnkrv0xhj9fv96u4kzszn2"
+  ],
+  "unbonding_seconds": 100,
+  "list_sha256": "92b70295363fffcd1db4b6e29c9ed05c389c0fd21a40969c2e9e33ac7207a4d7",
+  "list_count": 3,
+  "test_values": true,
+  "activation_height": 2,
+  "activation_time_estimate": 101,
+  "estimate_ref_height": 1,
+  "estimate_ref_time": 100,
+  "expiry_time": 1000
+}
