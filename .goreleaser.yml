@@ -5,6 +5,10 @@ env:
   # Ensure COSMWASM_VERSION is passed correctly via Makefile/environment
   - COSMWASM_VERSION={{ .Env.COSMWASM_VERSION }}
 
+before:
+  hooks:
+    - go test -p 2 -count=1 -tags=recoverylock_release ./app/recoverylock -run ^TestEmbeddedReleaseManifest$
+
 builds:
   - id: regen-linux-amd64
     main: ./cmd/regen

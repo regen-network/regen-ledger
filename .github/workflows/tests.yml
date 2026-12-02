@@ -45,6 +45,8 @@ jobs:
         if: |
           (env.GIT_DIFF && matrix.module == 'app') ||
           github.ref == 'refs/heads/main'
+      - run: go test -p 2 -tags=nointegration,nosimulation,recoverylock_test ./app/recoverylock/...
+        if: env.GIT_DIFF && matrix.module == 'app'
       - run: make test-types
         if: |
           (env.GIT_DIFF && matrix.module == 'types') ||
