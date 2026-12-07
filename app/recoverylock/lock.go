@@ -39,7 +39,7 @@ type Lock struct {
 
 // New builds a lock with the standard rules registered (bank send and
 // multi-send to the recovery address, undelegate, withdraw delegator reward,
-// set withdraw address and credit sends).
+// set withdraw address, credit sends and authz grant revocation).
 // Chains add their own exit rules on top.
 func New(cfg *core.Config, cdc codec.Codec, accAddr address.Codec, distr DistrReader, lastHeight func() int64) *Lock {
 	l := &Lock{Cfg: cfg, Rules: core.NewRegistry(), cdc: cdc, addr: accAddr, lastHeight: lastHeight}

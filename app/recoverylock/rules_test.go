@@ -111,6 +111,7 @@ func TestListedSignerPolicyInventory(t *testing.T) {
 	require.NoError(t, err)
 	lock := New(nil, nil, nil, nil, nil)
 	allowed := []string{
+		"/cosmos.authz.v1beta1.MsgRevoke",
 		"/cosmos.bank.v1beta1.MsgMultiSend",
 		"/cosmos.bank.v1beta1.MsgSend",
 		"/cosmos.distribution.v1beta1.MsgSetWithdrawAddress",

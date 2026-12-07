@@ -51,17 +51,17 @@ func coins(n int64) sdk.Coins { return sdk.NewCoins(sdk.NewInt64Coin("uregen", n
 func signedTx(t *testing.T, app *app.RegenApp, ctx sdk.Context, msgs []sdk.Msg,
 	payer, granter sdk.AccAddress, keys ...cryptotypes.PrivKey) []byte {
 	t.Helper()
-	return signedTxWithGas(t, app, ctx, msgs, 300000, payer, granter, keys...)
+	return signedTxWithFee(t, app, ctx, msgs, coins(750), payer, granter, keys...)
 }
 
-func signedTxWithGas(t *testing.T, app *app.RegenApp, ctx sdk.Context, msgs []sdk.Msg,
-	gas uint64, payer, granter sdk.AccAddress, keys ...cryptotypes.PrivKey) []byte {
+func signedTxWithFee(t *testing.T, app *app.RegenApp, ctx sdk.Context, msgs []sdk.Msg,
+	fee sdk.Coins, payer, granter sdk.AccAddress, keys ...cryptotypes.PrivKey) []byte {
 	t.Helper()
 	cfg := app.TxConfig()
 	builder := cfg.NewTxBuilder()
 	require.NoError(t, builder.SetMsgs(msgs...))
-	builder.SetGasLimit(gas)
-	builder.SetFeeAmount(coins(750))
+	builder.SetGasLimit(300000)
+	builder.SetFeeAmount(fee)
 	if payer != nil {
 		builder.SetFeePayer(payer)
 	}

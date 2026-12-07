@@ -8,6 +8,7 @@ import (
 	credittypes "github.com/regen-network/regen-ledger/x/ecocredit/v4/base/types/v1"
 
 	sdk "github.com/cosmos/cosmos-sdk/types"
+	"github.com/cosmos/cosmos-sdk/x/authz"
 	banktypes "github.com/cosmos/cosmos-sdk/x/bank/types"
 	distrtypes "github.com/cosmos/cosmos-sdk/x/distribution/types"
 	stakingtypes "github.com/cosmos/cosmos-sdk/x/staking/types"
@@ -64,6 +65,10 @@ func registerStandardRules(l *Lock, distr DistrReader) {
 				return lockedf("multi-send output %s: only the recovery address is allowed", o.Address)
 			}
 		}
+		return nil
+	})
+	// The granter signs the revoke and is part of the grant key.
+	l.Rules.Register(sdk.MsgTypeURL(&authz.MsgRevoke{}), func(_ *core.Config, _ any, _ any, _ []byte) error {
 		return nil
 	})
 	// Undelegation and reward withdrawal require a safe reward receiver.
