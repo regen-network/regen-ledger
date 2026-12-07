@@ -26,8 +26,8 @@ func (l *Lock) checkCW20Allowance(msg sdk.Msg) error {
 			continue
 		}
 		var body map[string]json.RawMessage
-		if json.Unmarshal(raw, &body) != nil {
-			continue
+		if json.Unmarshal(raw, &body) != nil || body == nil {
+			return lockedf("cw20 %s requires an object body", spend)
 		}
 		if !l.listedField(body, "owner") {
 			continue

@@ -18,6 +18,8 @@
   (data (i32.const 384) "{\22ok\22:\22eyJvd25lciI6IiJ9\22}")
   (func (export "instantiate") (param i32 i32 i32) (result i32)
     (call $region (i32.const 16) (i32.const 128) (i32.const 62)))
+  (func (export "execute") (param i32 i32 i32) (result i32)
+    (call $region (i32.const 16) (i32.const 128) (i32.const 62)))
   (func (export "query") (param i32) (param $msg i32) (result i32)
     ;; Read the first byte of token_id in {"owner_of":{"token_id":"..."}}.
     (local $token i32)

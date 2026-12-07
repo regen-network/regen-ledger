@@ -64,6 +64,41 @@ func TestWasmAllowances(t *testing.T) {
 	owner.address = knownTestAccounts[0]
 	require.ErrorIs(t, l.checkCW721Approval(ctx, nft), ErrLocked)
 
+	t.Run("malformed action bodies", func(t *testing.T) {
+		owner.address = feePayers[1]
+		for _, tc := range []struct {
+			payload string
+			locked  bool
+		}{
+			{`{"transfer_from":["` + knownTestAccounts[0] + `","` + recoveryAddress + `","100"]}`, true},
+			{`{"send_from":null}`, true},
+			{`{"burn_from":"unexpected"}`, true},
+			{`{"transfer_nft":["credit","` + recoveryAddress + `"]}`, true},
+			{`{"send_nft":null}`, true},
+			{`{"burn":0}`, true},
+			{`{"custom_action":{"transfer_from":[],"burn":[]}}`, false},
+			{`{"custom_action":[]}`, false},
+			{`{"burn":{"amount":"1"}}`, false},
+			{`{"transfer_from":{"owner":"` + feePayers[1] + `","recipient":"` + recoveryAddress + `","amount":"1"}}`, false},
+			{string(nft.Msg), false},
+		} {
+			t.Run(tc.payload, func(t *testing.T) {
+				msg := &wasmtypes.MsgExecuteContract{
+					Sender: feePayers[0], Contract: knownTestAccounts[1], Msg: []byte(tc.payload),
+				}
+				err := l.checkCW20Allowance(msg)
+				if err == nil {
+					err = l.checkCW721Approval(ctx, msg)
+				}
+				if tc.locked {
+					require.ErrorIs(t, err, ErrLocked)
+				} else {
+					require.NoError(t, err)
+				}
+			})
+		}
+	})
+
 	_, _, _, err = (WasmMessenger{Lock: l}).DispatchMsg(ctx, listed, "", wasmvmtypes.CosmosMsg{})
 	require.ErrorIs(t, err, ErrLocked)
 }

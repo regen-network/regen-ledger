@@ -68,8 +68,8 @@ func (l *Lock) checkCW721Approval(ctx sdk.Context, msg sdk.Msg) error {
 			continue
 		}
 		var body map[string]json.RawMessage
-		if json.Unmarshal(raw, &body) != nil {
-			continue
+		if json.Unmarshal(raw, &body) != nil || body == nil {
+			return lockedf("cw721 %s requires an object body", move)
 		}
 		var tokenID string
 		if json.Unmarshal(body["token_id"], &tokenID) != nil {
