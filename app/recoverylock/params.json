@@ -8,9 +8,9 @@
   "list_sha256": "196a7a17bff8bdf2c14fa0a15ad590dcaafb9ec305b9d96557d518d11dfadc41",
   "list_count": 77937,
   "test_values": false,
-  "activation_height": "SET_BEFORE_TAG",
-  "activation_time_estimate": "SET_BEFORE_TAG",
-  "estimate_ref_height": "SET_BEFORE_TAG",
-  "estimate_ref_time": "SET_BEFORE_TAG",
-  "expiry_time": "SET_BEFORE_TAG"
+  "activation_height": 30273467,
+  "activation_time_estimate": 1797519600,
+  "estimate_ref_height": 30115100,
+  "estimate_ref_time": 1796641874,
+  "expiry_time": 1813244400
 }
