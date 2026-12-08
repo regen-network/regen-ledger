@@ -23,20 +23,15 @@ require (
 	github.com/cometbft/cometbft v0.38.27
 	github.com/cometbft/cometbft-db v0.14.1 // indirect
 	github.com/cosmos/cosmos-db v1.1.3
-	github.com/cosmos/cosmos-proto v1.0.0-beta.5
+	github.com/cosmos/cosmos-proto v1.0.0-beta.5 // indirect
 	github.com/cosmos/cosmos-sdk v0.53.9
 	github.com/cosmos/ibc-go/v10 v10.5.0
 	github.com/gorilla/mux v1.8.1
 	github.com/rakyll/statik v0.1.7
-<<<<<<< HEAD
 	github.com/regen-network/regen-ledger/api/v2 v2.6.0 // indirect
 	github.com/regen-network/regen-ledger/types/v2 v2.6.0 // indirect
 	github.com/regen-network/regen-ledger/x/data/v3 v3.2.0
 	github.com/regen-network/regen-ledger/x/ecocredit/v4 v4.2.0
-=======
-	github.com/regen-network/regen-ledger/api/v2 v2.4.0
-	github.com/regen-network/regen-ledger/x/data/v3 v3.0.0-00010101000000-000000000000
->>>>>>> 89f3b3b (feat(app): add v7.4.0 upgrade handler and update cosmos-sdk, cometbft, wasmd and wasmvm (#2381))
 	github.com/spf13/cast v1.10.0
 	github.com/spf13/cobra v1.10.1
 	github.com/stretchr/testify v1.11.1
