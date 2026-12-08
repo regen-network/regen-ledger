@@ -147,6 +147,7 @@ import (
 	"github.com/regen-network/regen-ledger/v7/app/upgrades/v5_1"
 	"github.com/regen-network/regen-ledger/v7/app/upgrades/v7_0"
 	"github.com/regen-network/regen-ledger/v7/app/upgrades/v7_3"
+	"github.com/regen-network/regen-ledger/v7/app/upgrades/v7_4"
 
 	"github.com/regen-network/regen-ledger/x/data/v3"
 	datamodule "github.com/regen-network/regen-ledger/x/data/v3/module"
@@ -244,6 +245,7 @@ var (
 		v5_1.Upgrade,
 		v7_0.Upgrade,
 		v7_3.Upgrade,
+		v7_4.Upgrade,
 	}
 )
 
