@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Added
 
-- [#2380](https://github.com/regen-network/regen-ledger/pull/2380) Add a recovery lock for wallets affected by the Web3Auth social-login compromise. Until an expiry time, listed wallets can only move funds to a recovery address, and a configured fee payer must co-sign each transaction
+- [#2380](https://github.com/regen-network/regen-ledger/pull/2380) Add a time-bounded recovery lock for wallets on a compiled-in list. During the active window, listed wallets can sign only recovery transactions, and a configured fee payer must co-sign
 - [#2384](https://github.com/regen-network/regen-ledger/pull/2384) Add `v7.5.0` upgrade handler for the upgrade that turns on the recovery lock (runs module migrations only, adds no stores)
 
 ## [v7.4.0](https://github.com/regen-network/regen-ledger/releases/tag/v7.4.0) - 2026-12-09
@@ -88,7 +88,7 @@ Coordinated security upgrade shipped as binaries only, applied on mainnet at hei
 
 ## [v7.0.0](https://github.com/regen-network/regen-ledger/releases/tag/v7.0.0) - 2026-01-09
 
-Do not use this release: it has a known CometBFT security issue, fixed in v7.1.0. No binaries were published for it.
+Superseded by v7.1.0 (CometBFT security fix), do not use this release. No binaries were published for it.
 
 ### General
 
