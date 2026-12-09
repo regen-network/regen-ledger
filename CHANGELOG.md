@@ -7,15 +7,187 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
-### x/data
+### app
+
+#### Added
+
+- [#2380](https://github.com/regen-network/regen-ledger/pull/2380) Add a recovery lock for wallets affected by the Web3Auth social-login compromise. Until an expiry time, listed wallets can only move funds to a recovery address, and a configured fee payer must co-sign each transaction
+- [#2384](https://github.com/regen-network/regen-ledger/pull/2384) Add `v7.5.0` upgrade handler for the upgrade that turns on the recovery lock (runs module migrations only, adds no stores)
+
+## [v7.4.0](https://github.com/regen-network/regen-ledger/releases/tag/v7.4.0) - 2026-12-09
+
+v7.4.0 was first shipped as binaries only on 2026-11-18 (GitHub release [`release-v7.4.0`](https://github.com/regen-network/regen-ledger/releases/tag/release-v7.4.0)), for the mainnet upgrade at block 29945790 (proposal 83). This release publishes its source code.
+
+### General
 
 #### Changed
+
+- [#2381](https://github.com/regen-network/regen-ledger/pull/2381) Update to cosmos-sdk v0.53.9, cometbft v0.38.27, wasmd v0.60.11 and wasmvm v2.3.7 (security fixes)
+- [#2381](https://github.com/regen-network/regen-ledger/pull/2381) Update Go to `1.25.0`, required by these dependencies
+
+### app
+
+#### Added
+
+- [#2381](https://github.com/regen-network/regen-ledger/pull/2381) Add `v7.4.0` upgrade handler (runs module migrations only, adds no stores)
+
+## [v7.3.1](https://github.com/regen-network/regen-ledger/releases/tag/v7.3.1) - 2026-11-03
+
+Publishes the source code of v7.3.0. Nodes running the v7.3.0 binary can switch to v7.3.1 at any time, without a governance proposal.
+
+### General
+
+#### Changed
+
+- [#2323](https://github.com/regen-network/regen-ledger/pull/2323) Update to cosmos-sdk v0.53.6 and ibc-go v10.5.0
+- [#2323](https://github.com/regen-network/regen-ledger/pull/2323) Update to wasmd v0.60.9 and wasmvm v2.3.5, public releases with the same code as the v7.3.0 binaries
+- [#2323](https://github.com/regen-network/regen-ledger/pull/2323) Build with Go `1.26.10` (`toolchain` line in `go.mod`)
+
+#### Fixed
+
+- [#2342](https://github.com/regen-network/regen-ledger/pull/2342) Fix Linux release builds with wasmvm v2 (static library file names)
+- [#2344](https://github.com/regen-network/regen-ledger/pull/2344) Remove the macOS builds from the release build: they were never published and no longer build
+
+### app
+
+#### Added
+
+- [#2323](https://github.com/regen-network/regen-ledger/pull/2323) Add `v7.3.0` upgrade handler (runs module migrations only), so nodes built from source can sync past height 28971032
+
+## [v7.3.0](https://github.com/regen-network/regen-ledger/releases/tag/v7.3.0) - 2026-09-17
+
+Coordinated security upgrade shipped as binaries only, applied on mainnet at height 28971032. The `v7.3.0` tag points to the v7.2.0 code, which has no `v7.3.0` upgrade handler, so do not build from it. Source published in v7.3.1.
+
+## [v7.2.0](https://github.com/regen-network/regen-ledger/releases/tag/v7.2.0) - 2026-01-29
+
+### General
+
+#### Changed
+
+- [#2307](https://github.com/regen-network/regen-ledger/pull/2307), [#2308](https://github.com/regen-network/regen-ledger/pull/2308), [#2309](https://github.com/regen-network/regen-ledger/pull/2309) Update app to `api` v2.6.0, `types` v2.6.0, `x/data` v3.2.0 and `x/ecocredit` v4.2.0
+
+### x/data
+
+#### Fixed
+
+- [#2305](https://github.com/regen-network/regen-ledger/pull/2305) Add missing `amino.name` options to messages, so amino JSON signing (used by Ledger devices) uses the same message names as in v6
+
+### x/ecocredit
+
+#### Fixed
+
+- [#2305](https://github.com/regen-network/regen-ledger/pull/2305) Add missing `amino.name` options to ecocredit, basket and marketplace messages, so amino JSON signing uses the same message names as in v6
+
+## [v7.1.0](https://github.com/regen-network/regen-ledger/releases/tag/v7.1.0) - 2026-01-27
+
+### General
+
+#### Changed
+
+- [#2303](https://github.com/regen-network/regen-ledger/pull/2303) Update to cometbft v0.38.21 (security fix)
+
+## [v7.0.0](https://github.com/regen-network/regen-ledger/releases/tag/v7.0.0) - 2026-01-09
+
+Do not use this release: it has a known CometBFT security issue, fixed in v7.1.0. No binaries were published for it.
+
+### General
+
+#### Changed
+
+- [#2287](https://github.com/regen-network/regen-ledger/pull/2287) Update all modules to cosmos-sdk v0.53.4
+- [#2287](https://github.com/regen-network/regen-ledger/pull/2287) Update all modules to cometbft v0.38.19
+- [#2287](https://github.com/regen-network/regen-ledger/pull/2287) Update to ibc-go v10.4.0
+- [#2287](https://github.com/regen-network/regen-ledger/pull/2287) Update to wasmd v0.60.1 and wasmvm v2.2.4
+- [#2287](https://github.com/regen-network/regen-ledger/pull/2287) Update Go to `1.23` (`1.23.8` for the app)
+- [#2287](https://github.com/regen-network/regen-ledger/pull/2287) Update app module version to `v7`
+- [#2287](https://github.com/regen-network/regen-ledger/pull/2287), [#2295](https://github.com/regen-network/regen-ledger/pull/2295) Replace the cosmos-sdk ORM with Regen's own copy, now part of the `api` module
+- [#2299](https://github.com/regen-network/regen-ledger/pull/2299), [#2300](https://github.com/regen-network/regen-ledger/pull/2300), [#2301](https://github.com/regen-network/regen-ledger/pull/2301) Use published module versions in the app: `api` v2.5.0, `types` v2.5.0, `x/data` v3.1.0 and `x/ecocredit` v4.1.0
+
+### app
+
+#### Added
+
+- [#2287](https://github.com/regen-network/regen-ledger/pull/2287) Add `circuit` and `protocolpool` modules and the IBC `08-wasm` light client
+- [#2287](https://github.com/regen-network/regen-ledger/pull/2287), [#2292](https://github.com/regen-network/regen-ledger/pull/2292) Add `v7.0` upgrade handler: adds the stores of the new modules and allows only governance to upload wasm code
+
+#### Fixed
+
+- [#2294](https://github.com/regen-network/regen-ledger/pull/2294) Store wasm data in `<home>/wasm` again, as in v6.0
+
+#### Removed
+
+- [#2287](https://github.com/regen-network/regen-ledger/pull/2287) Remove `intertx` module
+- [#2287](https://github.com/regen-network/regen-ledger/pull/2287) Remove IBC `fee` middleware and `capability` module, which ibc-go v10 no longer has
+- [#2287](https://github.com/regen-network/regen-ledger/pull/2287) Remove `rosetta` command
+
+## [v6.0.0-patch](https://github.com/regen-network/regen-ledger/releases/tag/v6.0.0-patch) - 2026-01-21
+
+Binary-only patch of v6.0.0 with a CometBFT security fix, for nodes still running v6.0.0. The `v6.0.0-patch` tag points to an unrelated commit on `main`, so this release cannot be built from source.
+
+## [v6.0.0](https://github.com/regen-network/regen-ledger/releases/tag/v6.0.0) - 2025-06-13
+
+### General
+
+#### Changed
+
+- [#2162](https://github.com/regen-network/regen-ledger/pull/2162) Update all modules to cosmos-sdk v0.47
+  - [#2235](https://github.com/regen-network/regen-ledger/pull/2235) Update to cosmos-sdk v0.47.15
+  - [#2241](https://github.com/regen-network/regen-ledger/pull/2241) Update to cosmos-sdk v0.47.16 (security fixes)
+  - [#2244](https://github.com/regen-network/regen-ledger/pull/2244) Update to cosmos-sdk v0.47.17
+- [#2162](https://github.com/regen-network/regen-ledger/pull/2162) Update all modules to cometbft v0.37.5 (previously v0.34.28)
+- [#2162](https://github.com/regen-network/regen-ledger/pull/2162) Update to ibc-go v7
+  - [#2244](https://github.com/regen-network/regen-ledger/pull/2244) Update to ibc-go v7.10.0 (security fixes)
+- [#2147](https://github.com/regen-network/regen-ledger/pull/2147) Update all modules to Go `1.21`
+- [#2264](https://github.com/regen-network/regen-ledger/pull/2264), [#2271](https://github.com/regen-network/regen-ledger/pull/2271) Update module versions: app to `v6`, `x/data` to `v3`, `x/ecocredit` to `v4`
+- [#2252](https://github.com/regen-network/regen-ledger/pull/2252), [#2256](https://github.com/regen-network/regen-ledger/pull/2256) Build release binaries in Docker with the static wasmvm library. Releases now contain Linux binaries and `tar.gz` archives only (no `deb`, `rpm`, `apk` or Windows packages)
+- [#2155](https://github.com/regen-network/regen-ledger/pull/2155) Update other dependencies, together with routine Dependabot updates
+
+### app
+
+#### Added
+
+- [#2223](https://github.com/regen-network/regen-ledger/pull/2223) Add CosmWasm `wasm` module (wasmd v0.45.0, wasmvm v1.5.0)
+- [#2124](https://github.com/regen-network/regen-ledger/pull/2124) Add `prune` command to remove old state while the node is stopped
+- [#2162](https://github.com/regen-network/regen-ledger/pull/2162), [#2267](https://github.com/regen-network/regen-ledger/pull/2267) Add `v6.0` upgrade handler: moves consensus params from `x/params` to `x/consensus`, adds the IBC localhost client, sets the gov `min_initial_deposit_ratio` to 10%, and adds the `consensus`, `crisis` and `wasm` stores
+
+### x/data
+
+#### Added
+
+- [#2098](https://github.com/regen-network/regen-ledger/pull/2098) Add `public` field to `MsgDefineResolver`, for public resolvers such as IPFS gateways
+
+#### Changed
+
 - [#2102](https://github.com/regen-network/regen-ledger/pull/2102) Deprecate `regen.data.v1` and migrate to the `regen.data.v2` protobuf API which enables off-chain coordination of supported algorithms and file types.
+- [#2098](https://github.com/regen-network/regen-ledger/pull/2098) Rename `manager` to `definer` in `MsgDefineResolver` and to `signer` in `MsgRegisterResolver`
 
 ### x/ecocredit
 
 #### Added
+
 - [#2107](https://github.com/regen-network/regen-ledger/pull/2107) Add `BurnRegen` method.
+- [#2151](https://github.com/regen-network/regen-ledger/pull/2151), [#2154](https://github.com/regen-network/regen-ledger/pull/2154) Add buyer and seller fees to marketplace purchases, set by governance with `MsgGovSetFeeParams`. Fees paid in `uregen` are burned; other fees go to a fee pool that governance can pay out with `MsgGovSendFromFeePool`
+- [#2150](https://github.com/regen-network/regen-ledger/pull/2150) Add protobuf API for projects created outside a credit class and for project applications to credit classes (messages defined, not implemented yet)
+
+## [v5.1.4](https://github.com/regen-network/regen-ledger/releases/tag/v5.1.4) - 2024-04-10
+
+### x/data
+
+#### Added
+
+- [#2190](https://github.com/regen-network/regen-ledger/pull/2190) Add `generate-iri` query command to compute the IRI of a file
+
+#### Changed
+
+- [#2190](https://github.com/regen-network/regen-ledger/pull/2190) `convert-iri-to-hash` and `convert-hash-to-iri` now run offline, without a node; their output is no longer wrapped in a query response
+
+## [v5.1.3](https://github.com/regen-network/regen-ledger/releases/tag/v5.1.3) - 2024-04-03
+
+### General
+
+#### Fixed
+
+- [#2191](https://github.com/regen-network/regen-ledger/pull/2191) Update ledger-cosmos-go to v0.12.4 to fix compatibility with the Ledger Cosmos app
 
 ## [v5.1.2](https://github.com/regen-network/regen-ledger/releases/tag/v5.1.2) - 2023-06-28
 
