@@ -28,8 +28,8 @@ require (
 	github.com/cosmos/ibc-go/v10 v10.5.0
 	github.com/gorilla/mux v1.8.1
 	github.com/rakyll/statik v0.1.7
-	github.com/regen-network/regen-ledger/api/v2 v2.6.0 // indirect
-	github.com/regen-network/regen-ledger/types/v2 v2.6.0 // indirect
+	github.com/regen-network/regen-ledger/api/v2 v2.6.0
+	github.com/regen-network/regen-ledger/types/v2 v2.6.0
 	github.com/regen-network/regen-ledger/x/data/v3 v3.2.0
 	github.com/regen-network/regen-ledger/x/ecocredit/v4 v4.2.0
 	github.com/spf13/cast v1.10.0
@@ -37,15 +37,7 @@ require (
 	github.com/stretchr/testify v1.11.1
 )
 
-<<<<<<< HEAD
 require github.com/cosmos/ibc-go/modules/light-clients/08-wasm/v10 v10.4.0
-=======
-require (
-	github.com/cosmos/ibc-go/modules/light-clients/08-wasm/v10 v10.4.0
-	github.com/regen-network/regen-ledger/types/v2 v2.0.0
-	github.com/regen-network/regen-ledger/x/ecocredit/v4 v4.0.0-00010101000000-000000000000
-)
->>>>>>> 0db9ab4 (feat(app): add recovery lock for listed wallets (#2380))
 
 require (
 	cel.dev/expr v0.25.2 // indirect
