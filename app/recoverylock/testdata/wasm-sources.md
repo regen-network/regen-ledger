@@ -1,0 +1,4 @@
+- `cw20_base.wasm` is the Wasmd v0.60.9 benchmark fixture at `benchmarks/testdata/cw20_base.wasm`. https://github.com/CosmWasm/wasmd/tree/v0.60.9/benchmarks/testdata
+- `cw721_base.wasm` is the CW721 Base v0.18.0 release artifact. Its SHA-256 is `ba81e10d053814f1dfbb92f20f77ce1cccf64b27b639db9e2afa8ab5d6ea3cf7`. https://github.com/public-awesome/cw-nfts/releases/tag/v0.18.0
+- `owner_query.wasm` is built with `wat2wasm owner_query.wat -o owner_query.wasm`. The query returns an invalid owner type, an empty owner, or exhausts its gas limit. The execute entry point accepts CW20 and CW721 receive messages.
+- `cw1_whitelist.wasm` is the CW Plus v1.1.2 release artifact. Its SHA-256 is `97e402a61e01722cd7f5bb9b2044ca242d18a9e5b5af41cbf2116b421f1eeb02`. https://github.com/CosmWasm/cw-plus/releases/tag/v1.1.2
