@@ -37,7 +37,15 @@ require (
 	github.com/stretchr/testify v1.11.1
 )
 
+<<<<<<< HEAD
 require github.com/cosmos/ibc-go/modules/light-clients/08-wasm/v10 v10.4.0
+=======
+require (
+	github.com/cosmos/ibc-go/modules/light-clients/08-wasm/v10 v10.4.0
+	github.com/regen-network/regen-ledger/types/v2 v2.0.0
+	github.com/regen-network/regen-ledger/x/ecocredit/v4 v4.0.0-00010101000000-000000000000
+)
+>>>>>>> 0db9ab4 (feat(app): add recovery lock for listed wallets (#2380))
 
 require (
 	cel.dev/expr v0.25.2 // indirect
@@ -239,7 +247,7 @@ require (
 	google.golang.org/genproto v0.0.0-20260128011058-8636f8732409 // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20260526163538-3dc84a4a5aaa // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260526163538-3dc84a4a5aaa // indirect
-	google.golang.org/grpc v1.83.2 // indirect
+	google.golang.org/grpc v1.83.2
 	google.golang.org/protobuf v1.36.11
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect

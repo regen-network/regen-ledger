@@ -37,7 +37,12 @@ jobs:
             **/**.go
             **/go.mod
             **/go.sum
+<<<<<<< HEAD
       - uses: actions/setup-go@v5
+=======
+            app/recoverylock/**
+      - uses: actions/setup-go@v7
+>>>>>>> 0db9ab4 (feat(app): add recovery lock for listed wallets (#2380))
         with:
           go-version-file: "go.mod"
         if: env.GIT_DIFF || github.ref == 'refs/heads/main'
@@ -45,6 +50,8 @@ jobs:
         if: |
           (env.GIT_DIFF && matrix.module == 'app') ||
           github.ref == 'refs/heads/main'
+      - run: go test -p 2 -tags=nointegration,nosimulation,recoverylock_test ./app/recoverylock/...
+        if: env.GIT_DIFF && matrix.module == 'app'
       - run: make test-types
         if: |
           (env.GIT_DIFF && matrix.module == 'types') ||
