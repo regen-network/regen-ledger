@@ -14,6 +14,8 @@ import (
 
 	wasmkeeper "github.com/CosmWasm/wasmd/x/wasm/keeper"
 	wasmTypes "github.com/CosmWasm/wasmd/x/wasm/types"
+
+	"github.com/regen-network/regen-ledger/v7/app/recoverylock"
 )
 
 // HandlerOptions extend the SDK's AnteHandler options by requiring the IBC
@@ -21,6 +23,7 @@ import (
 type HandlerOptions struct {
 	ante.HandlerOptions
 
+	RecoveryLock      *recoverylock.Lock
 	IBCKeeper         *keeper.Keeper
 	WasmKeeper        *wasmkeeper.Keeper
 	WasmConfig        *wasmTypes.NodeConfig
@@ -54,6 +57,7 @@ func NewAnteHandler(options HandlerOptions) (sdk.AnteHandler, error) {
 		ante.NewTxTimeoutHeightDecorator(),
 		ante.NewValidateMemoDecorator(options.AccountKeeper),
 		ante.NewConsumeGasForTxSizeDecorator(options.AccountKeeper),
+		recoverylock.Decorator{L: options.RecoveryLock},
 		ante.NewDeductFeeDecorator(options.AccountKeeper, options.BankKeeper, options.FeegrantKeeper, options.TxFeeChecker),
 		ante.NewSetPubKeyDecorator(options.AccountKeeper), // SetPubKeyDecorator must be called before all signature verification decorators
 		ante.NewValidateSigCountDecorator(options.AccountKeeper),
