@@ -168,6 +168,8 @@ export default defineUserConfig({
             '/validators/upgrades/v6.0-upgrade',
             '/validators/upgrades/v7.0-upgrade',
             '/validators/upgrades/v7.3-upgrade',
+            '/validators/upgrades/v7.4-upgrade',
+            '/validators/upgrades/v7.5-upgrade',
           ],
         },
       ],
