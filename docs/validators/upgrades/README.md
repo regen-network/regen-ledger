@@ -11,6 +11,8 @@ This document provides an overview of the upgrade process for software upgrades 
 - [Upgrade Guide v6.0](v6.0-upgrade.md)
 - [Upgrade Guide v7.0](v7.0-upgrade.md)
 - [Upgrade Guide v7.3](v7.3-upgrade.md)
+- [Upgrade Guide v7.4](v7.4-upgrade.md)
+- [Upgrade Guide v7.5](v7.5-upgrade.md)
 
 ## Software Upgrade
 
